@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat Portal</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #2b2d31;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .box {
+      background: #313338;
+      padding: 30px;
+      border-radius: 10px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    input {
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      background: #1e1f22;
+      color: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #5865f2;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .loading {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .bar {
+      width: 0%;
+      height: 8px;
+      background: #5865f2;
+      border-radius: 5px;
+      margin-top: 10px;
+      transition: width 2s;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Welcome back!</h2>
+  <p>Please log in to continue</p>
+
+  <input type="text" placeholder="Email or Username">
+  <input type="password" placeholder="Password">
+
+  <button onclick="login()">Log In</button>
+
+  <div class="loading" id="loading">
+    <p>Logging you in...</p>
+    <div class="bar" id="bar"></div>
+  </div>
+</div>
+
+<script>
+  function login() {
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("bar").style.width = "100%";
+
+    setTimeout(() => {
+      // Play Rickroll audio only
+      let audio = new Audio("https://www.myinstants.com/media/sounds/rickroll.mp3");
+      audio.play();
+
+      // Redirect after 6 seconds
+      setTimeout(() => {
+        window.location.href = "https://discord.com/login";
+      }, 6000);
+
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
